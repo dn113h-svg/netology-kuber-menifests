@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
       - name: nginx
-        image: cr.yandex/crpova8riurs4g91ohrk/netology-nginx:v1
+        image: cr.yandex/crpova8riurs4g91ohrk/netology-nginx:latest
         ports:
         - containerPort: 80
