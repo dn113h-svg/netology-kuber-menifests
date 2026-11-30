@@ -1,0 +1,9 @@
+deployment:
+  kind: DaemonSet
+
+ports:
+  web:
+    hostPort: 80
+
+service:
+  type: ClusterIP
