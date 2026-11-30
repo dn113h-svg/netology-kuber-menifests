@@ -6,4 +6,5 @@ ports:
     hostPort: 80
 
 service:
-  type: ClusterIP
+  spec:
+    type: ClusterIP
