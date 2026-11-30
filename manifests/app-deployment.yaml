@@ -17,5 +17,6 @@ spec:
       containers:
       - name: nginx
         image: cr.yandex/crpova8riurs4g91ohrk/netology-nginx:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 80
