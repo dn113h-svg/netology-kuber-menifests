@@ -1,6 +1,11 @@
 deployment:
   kind: DaemonSet
 
+updateStrategy:
+  rollingUpdate:
+    maxSurge: 0
+    maxUnavailable: 1
+
 ports:
   web:
     hostPort: 80
