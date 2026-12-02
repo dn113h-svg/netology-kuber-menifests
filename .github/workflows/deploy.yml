@@ -23,7 +23,7 @@ jobs:
             chmod 700 get_helm.sh
             ./get_helm.sh
             
-            if [ ! -d ~/manifests-ci ]; then
+            if [ ! -d ~/netology-kuber-menifests ]; then
               git clone https://github.com/dn113h-svg/netology-kuber-menifests.git
             fi
             cd ~/netology-kuber-menifests
