@@ -24,7 +24,7 @@ jobs:
             ./get_helm.sh
             
             if [ ! -d ~/netology-kuber-menifests ]; then
-              git clone https://github.com/dn113h-svg/netology-kuber-menifests.git
+              git clone https://github.com/dn113h-svg/netology-kuber-menifests.git ~/netology-kuber-menifests
             fi
             cd ~/netology-kuber-menifests
             git pull
