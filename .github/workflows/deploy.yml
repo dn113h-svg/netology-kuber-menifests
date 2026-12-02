@@ -29,6 +29,9 @@ jobs:
             cd ~/netology-kuber-menifests
             git pull
 
+            mkdir -p ~/.kube
+            sudo install -m 600 -o ubuntu -g ubuntu /etc/kubernetes/admin.conf ~/.kube/config
+
             set -o pipefail
             chart=$(helm list -n traefik --filter "^traefik$" -o json | jq -r ".[0].chart // empty")
             helm upgrade --install traefik traefik --repo https://traefik.github.io/charts \
