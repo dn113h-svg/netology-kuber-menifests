@@ -1,0 +1,36 @@
+name: Apply Kubernetes manifests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: kubernetes-manifests
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Apply Traefik and manifests
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$RUNNER_TEMP/deploy_key"
+          ssh -i "$RUNNER_TEMP/deploy_key" -o StrictHostKeyChecking=accept-new "ubuntu@$DEPLOY_HOST" bash -se -- "$GITHUB_SHA" <<'EOF'
+            if [ ! -d ~/manifests-ci ]; then
+              git clone https://github.com/dn113h-svg/netology-kuber-menifests.git
+            fi
+            cd ~/netology-kuber-menifests
+            git pull
+
+            set -o pipefail
+            chart=$(helm list -n traefik --filter "^traefik$" -o json | jq -r ".[0].chart // empty")
+            helm upgrade --install traefik traefik --repo https://traefik.github.io/charts \
+              --version "${chart#traefik-}" --namespace traefik --create-namespace \
+              --values traefik-values.yaml --wait
+
+            kubectl apply -f manifests/
+            kubectl -n default rollout status deployment/nginx-deployment --timeout=3m
+          EOF
