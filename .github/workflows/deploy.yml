@@ -19,6 +19,10 @@ jobs:
           umask 077
           printf '%s\n' "$DEPLOY_SSH_KEY" > "$RUNNER_TEMP/deploy_key"
           ssh -i "$RUNNER_TEMP/deploy_key" -o StrictHostKeyChecking=accept-new "ubuntu@$DEPLOY_HOST" bash -se -- "$GITHUB_SHA" <<'EOF'
+            curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4
+            chmod 700 get_helm.sh
+            ./get_helm.sh
+            
             if [ ! -d ~/manifests-ci ]; then
               git clone https://github.com/dn113h-svg/netology-kuber-menifests.git
             fi
